@@ -1,0 +1,40 @@
+{
+  "brisbane": {
+    "service_date": "20270119",
+    "trips": 21115,
+    "route_types": [
+      "3"
+    ],
+    "feed_sha256": "280efb8fc2606b794368e317a1de090a2345f0273376cb189b2f8b884d3695dd",
+    "table_sha256": "18fc59b763e103c823c2154f0177b5408e0a149db2eac9bae0cc1ba192e15566"
+  },
+  "helsinki": {
+    "service_date": "20261215",
+    "trips": 19292,
+    "route_types": [
+      "701",
+      "702",
+      "704"
+    ],
+    "feed_sha256": "e725e9436bfc63df5a8569547e3b11f1f9e74d56e30d052440d10a847cf14ac7",
+    "table_sha256": "a735c02a0c67b9be0cf4275bcb3870a7eb8e2fe95e2ed1d4516401e8e0332817"
+  },
+  "melbourne": {
+    "service_date": "20261215",
+    "trips": 23665,
+    "route_types": [
+      "3"
+    ],
+    "feed_sha256": "e08788ef3c6657b9bb92148cfa304497341e53d3401c092b8010789683f0b34b",
+    "table_sha256": "b4ae09f2535bce0fcabb356002f0e98d9d3360b793b8adc1308a2690df175668"
+  },
+  "montreal": {
+    "service_date": "20270105",
+    "trips": 18125,
+    "route_types": [
+      "3"
+    ],
+    "feed_sha256": "d2a0c3de7763c4635e4b8f551fcb29871af411697019a403743f1412a4cc8ed4",
+    "table_sha256": "18d7fcafe307aa00d054f732567f8dbbec191d03e57483055fe66ae3e7174c29"
+  }
+}

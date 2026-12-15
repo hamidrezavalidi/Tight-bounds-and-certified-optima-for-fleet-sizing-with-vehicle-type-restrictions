@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+fleetsize/native/*.dll
+fleetsize/native/*.so
+fleetsize/native/*.obj
+fleetsize/native/*.exp
+fleetsize/native/*.lib
+*.log
+logs/
+runs/

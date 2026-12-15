@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.11
+highspy>=1.7
+# Optional: Gurobi (gurobipy) with a license.  The three-type solver needs it, and it is the default LP solver of the
+# two-type solver and of the baselines; HiGHS (above) can replace it there.
+# gurobipy>=11
