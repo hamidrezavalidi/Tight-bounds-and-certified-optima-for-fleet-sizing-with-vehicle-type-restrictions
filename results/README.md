@@ -18,6 +18,7 @@ clock seconds on one computer (Intel Core i9-13900, 32 GB, 64-bit Windows, Gurob
 | `scaling.jsonl` | route subsets of 1,000 trips to the full day | `run_scaling.py` |
 | `settle.jsonl` | the instances that the certificate of fixing and repair left open, settled exactly | `settle.py` |
 | `worst_case.jsonl` | checks of the worst-case instances | `check_worst_case.py` |
+| `worst_case_opt.jsonl` | the optimal fleet of I_{2,3} by an integer program | `check_worst_case.py --parts I23 --opt-large --solver gurobi` |
 | `certificates/` | full solutions: labels, type of every trip, fleet, and the integer price certificate | `--save-dir` of the scripts |
 
 Fields used throughout: `cost` and `lower` are the fleet and the lower bound reported by the solver; `check_cost`,

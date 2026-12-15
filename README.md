@@ -106,6 +106,7 @@ those of the recorded results (Intel Core i9-13900, 32 GB, Windows, Gurobi 13.0)
 | Wright, long annealing | `python experiments/run_wright.py --types 2 --cases 4 --algos a --seconds 1800 --out results/wright_long.jsonl` | `wright_long.jsonl` | 2 hours |
 | Scaling | `python experiments/run_scaling.py --lp-cities brisbane` | `scaling.jsonl` | about an hour |
 | Worst-case instances | `python experiments/check_worst_case.py` | `worst_case.jsonl` | about 10 minutes |
+| Optimal fleet of I_{2,3} | `python experiments/check_worst_case.py --parts I23 --opt-large --solver gurobi --out results/worst_case_opt.jsonl` | `worst_case_opt.jsonl` | unknown; needs plenty of memory |
 | Re-check all certificates | `python experiments/verify_certificates.py` | printed | about 10 minutes |
 | Summary tables | `python experiments/summarize.py` | `SUMMARY.md` | seconds |
 
@@ -132,3 +133,9 @@ longest paths for every type.
 **Settling** (`experiments/settle.py`). For an instance where the certificate stops one vehicle short, the LP of the
 time-space network model with one budget per type, an enumeration of the integer budget splits it allows, and integer
 programs with a cutoff decide whether the schedule or the bound is off.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The trip tables in `data/trips` are adapted from the
+transit agencies' feeds and remain under the Creative Commons Attribution 4.0 license; see `data/README.md` for the
+required attribution.
