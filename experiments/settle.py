@@ -68,10 +68,11 @@ def main():
     rows, L, date, label = instance(a.city, T, a.source, a.mode, a.p, a.q, a.seed, a.labeling, a.max_trips); n = len(rows)
     g = build(rows); times = node_times(g, rows); ev = Evaluator(g, T)
     allowed = lambda asg_: bool(((L >> asg_) & 1).all())
-    tag = '%s_k%d_%s_%s_n%d' % (a.city, T, a.source, label.replace(' ', '_').replace('/', '-'), a.max_trips)
+    slug = ('%s%g-%gs%d' % (a.mode, 100 * a.p, 100 * (a.p if a.q is None else a.q), a.seed)) if a.source == 'standard' else label.replace(' ', '_').replace('/', '-')
+    tag = '%s_k%d_%s_n%d' % (a.city, T, slug, a.max_trips)
     rec = dict(city=a.city, types=T, source=a.source, labeling=label, n=n, max_trips=a.max_trips, service_date=date, solver=a.solver, start=a.start, handicap=a.handicap,
                list_sizes=[int((np.array([bin(int(v)).count('1') for v in L]) == k).sum()) for k in (1, 2, 3)])
-    UB = None; asg = None; LB = 0; source = None; verdict = None; solver_cost = None
+    UB = None; asg = None; LB = 0; source = None; verdict = None; solver_cost = None; solver_dual = None
 
     # SOLVER
     if a.start == 'solver':
@@ -88,6 +89,7 @@ def main():
             sol = solve_three(links, [int(v) for v in L], seconds=a.seconds3, first=60.0 * f_, restart=100.0 * f_, reverse=120.0 * f_, last=120.0 * f_)
         rec['t_solver'] = round(time.time() - t0, 2); c = check(g, times, L, T, sol)
         if not c['allowed']: sys.exit('the solver returned a type that is not allowed for some trip')
+        solver_dual = sol.get('dual') if c.get('price_valid') else None
         asg = np.asarray(sol['assignment'], dtype=np.int64); UB = solver_cost = int(c['check_cost']); LB = int(c['check_lower']) if c['check_lower'] is not None else 0; source = 'solver'
         rec.update(solver_cost=UB, solver_lower=int(sol['lower']), solver_lower_verified=c['solver_lower_verified'], lower_after_solver=LB)
         print('SOLVER', {k: rec.get(k) for k in ('n', 'list_sizes', 'solver_cost', 'solver_lower_verified', 'lower_after_solver', 't_solver')}, flush=True)
@@ -218,9 +220,11 @@ def main():
     fleets = ev.vec(asg); assert sum(fleets) == UB and allowed(asg)
     rec.update(final_upper=int(UB), final_lower=int(LB), final_gap=int(UB - LB), final_fleets=[int(v) for v in fleets], final_source=source, verdict=verdict,
                solver_was_optimal=(None if UB > LB or solver_cost is None else bool(solver_cost == UB)), solver_excess=(None if UB > LB or solver_cost is None else int(solver_cost - UB)))
-    if a.save_dir:
-        save(a.save_dir, 'settle_' + tag, dict(city=a.city, types=T, source=a.source, labeling=label, max_trips=a.max_trips, mode=a.mode, p=a.p, q=a.q, seed=a.seed, labels=[int(v) for v in L], assignment=[int(v) for v in asg], cost=int(UB), lower=int(LB), found_by=source))
     append(a.out, rec)
+    if a.save_dir:
+        cert = dict(city=a.city, types=T, source=a.source, labeling=label, max_trips=a.max_trips, mode=a.mode, p=a.p, q=a.q, seed=a.seed, labels=[int(v) for v in L], assignment=[int(v) for v in asg], cost=int(UB), lower=int(LB), found_by=source)
+        if source == 'solver' and solver_dual is not None and rec.get('solver_lower_verified') == UB: cert['dual'] = solver_dual   # the solver's own certificate proves the optimum
+        save(a.save_dir, 'settle_' + tag, cert)
     print('DONE', {kk: rec.get(kk) for kk in ('city', 'types', 'labeling', 'n', 'solver_cost', 'final_upper', 'final_lower', 'final_gap', 'final_fleets', 'final_source', 'verdict', 'solver_was_optimal', 'solver_excess')}, flush=True)
 
 

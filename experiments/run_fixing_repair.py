@@ -72,8 +72,9 @@ def main():
 def save(folder, name, data):
     """Writes a solution as folder/name.json.gz."""
     import gzip, json
-    os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, name + '.json.gz'), 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as f:
+    os.makedirs(folder, exist_ok=True); path = os.path.abspath(os.path.join(folder, name + '.json.gz'))
+    if os.name == 'nt' and not path.startswith('\\\\?\\'): path = '\\\\?\\' + path         # paths longer than 260 characters on Windows
+    with open(path, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as f:
         f.write(json.dumps(data, separators=(',', ':')).encode())
 
 

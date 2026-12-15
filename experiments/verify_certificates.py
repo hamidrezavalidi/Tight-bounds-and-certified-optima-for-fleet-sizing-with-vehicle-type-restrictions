@@ -33,7 +33,9 @@ def main():
     a = ap.parse_args(); files = sorted(f for f in glob.glob(os.path.join(a.folder, '*.json.gz')) if a.match in os.path.basename(f)); bad = 0
     for f in files:
         t0 = time.time()
-        with gzip.open(f, 'rt') as z: d = json.load(z)
+        path = os.path.abspath(f)
+        if os.name == 'nt' and not path.startswith('\\\\?\\'): path = '\\\\?\\' + path         # paths longer than 260 characters on Windows
+        with gzip.open(path, 'rt') as z: d = json.load(z)
         rows, L, _, _ = rebuild(d); T = d['types']
         if [int(v) for v in L] != d['labels']: print('FAIL', os.path.basename(f), 'labels differ from the rebuilt instance'); bad += 1; continue
         g = build(rows); r = check(g, node_times(g, rows), L, T, d)
