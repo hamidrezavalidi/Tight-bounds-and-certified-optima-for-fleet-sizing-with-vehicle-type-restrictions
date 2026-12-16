@@ -106,7 +106,6 @@ those of the recorded results (Intel Core i9-13900, 32 GB, Windows, Gurobi 13.0)
 | Wright, long annealing | `python experiments/run_wright.py --types 2 --cases 4 --algos a --seconds 1800 --out results/wright_long.jsonl` | `wright_long.jsonl` | 2 hours |
 | Scaling | `python experiments/run_scaling.py --lp-cities brisbane` | `scaling.jsonl` | about an hour |
 | Worst-case instances | `python experiments/check_worst_case.py` | `worst_case.jsonl` | about 10 minutes |
-| Optimal fleet of I_{2,3} | `python experiments/check_worst_case.py --parts I23 --opt-large --solver gurobi --out results/worst_case_opt.jsonl` | `worst_case_opt.jsonl` | unknown; needs plenty of memory |
 | Re-check all certificates | `python experiments/verify_certificates.py` | printed | about 10 minutes |
 | Summary tables | `python experiments/summarize.py` | `SUMMARY.md` | seconds |
 
